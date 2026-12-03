@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Notlarım">
+<title>Notlarım</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  :root { color-scheme: light dark; --zemin:#f2f2f7; --kart:#fff; --yazi:#111; --soluk:#6b6b70; --mavi:#0a6cff; --kirmizi:#d92d20; }
+  @media (prefers-color-scheme: dark) { :root { --zemin:#000; --kart:#1c1c1e; --yazi:#f5f5f7; --soluk:#a1a1a6; } }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { font: 17px -apple-system, sans-serif; background: var(--zemin); color: var(--yazi); margin: 0 auto; max-width: 600px;
+         padding: calc(12px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom)); }
+  h1 { margin: 8px 0 14px; }
+  input, textarea { font: inherit; width: 100%; padding: 11px; border-radius: 10px; border: 1px solid #8886; background: var(--kart); color: var(--yazi); }
+  button, .dosya { font: inherit; padding: 11px 16px; border: 0; border-radius: 10px; background: var(--mavi); color: #fff; cursor: pointer; display: inline-block; }
+  button.ikincil, .dosya { background: #8883; color: var(--yazi); }
+  button.sil { background: var(--kirmizi); }
+  .genis { width: 100%; }
+  .kart { background: var(--kart); border-radius: 14px; padding: 14px; margin: 12px 0; }
+  .soluk { color: var(--soluk); font-size: 14px; }
+  .satir { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+  label.baslik { display: block; margin: 12px 0 6px; font-weight: 600; font-size: 15px; }
+  .yazi { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .medya { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; margin-top: 10px; }
+  .medya img, .medya video { width: 100%; max-height: 240px; object-fit: contain; border-radius: 10px; background: #8882; }
+  nav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 8px; background: var(--kart);
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  nav button { flex: 1; background: transparent; color: var(--soluk); }
+  nav button[aria-selected=true] { background: var(--mavi); color: #fff; }
+</style>
+</head>
+<body>
+  <section id="sayfa-not">
+    <h1>Notlar</h1>
+    <button id="yeniNot" class="genis">+ Yeni not</button>
+    <form id="notForm" class="kart" hidden>
+      <label class="baslik" for="notBaslik">Başlık</label>
+      <input id="notBaslik">
+      <label class="baslik" for="notMetin">Not</label>
+      <textarea id="notMetin" rows="5"></textarea>
+      <div class="satir"><label class="dosya">📷 Fotoğraf / video ekle<input id="dosyalar" type="file" accept="image/*,video/*" multiple hidden></label></div>
+      <div class="medya" id="onizleme"></div>
+      <div class="satir"><button>Kaydet</button><button type="button" class="ikincil" id="notVazgec">Vazgeç</button></div>
+    </form>
+    <div id="notlar"></div>
+  </section>
+
+  <section id="sayfa-yedek" hidden>
+    <h1>Yedek</h1>
+    <div class="kart">
+      <div class="soluk">Her şey sadece bu telefonda durur. Ara sıra yedek al. Büyük videolar yedeği çok büyütür.</div>
+      <div class="satir"><button id="yedekAl">Yedeği indir</button><label class="dosya">Yedekten geri yükle<input id="yedekYukle" type="file" accept=".json,application/json" hidden></label></div>
+    </div>
+  </section>
+
+  <nav>
+    <button data-sayfa="not" aria-selected="true">📝 Not</button>
+    <button data-sayfa="yedek" aria-selected="false">💾 Yedek</button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
